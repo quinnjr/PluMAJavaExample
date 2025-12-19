@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+# -*-python-*-
+import logging
+import os
+import sys
+
+from SCons.Script import Configure, Default, Environment, Exit
+
+if sys.version_info.major < 3:
+    logging.error("Python3 is required to run this SConstruct")
+    Exit(1)
+
+env = Environment(ENV=os.environ)
+
+config = Configure(env)
+if not config.CheckProg("javac"):
+    logging.error("`javac` is required to compile the Java plugin")
+    Exit(1)
+config.Finish()
+
+env.Command(
+    "HelloJavaPlugin.class",
+    "HelloJavaPlugin.java",
+    "javac -d . $SOURCE",
+)
+
+Default("HelloJavaPlugin.class")
+

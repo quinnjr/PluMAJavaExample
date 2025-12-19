@@ -1,0 +1,3 @@
+Prefix plugins/HelloJava/example/
+Plugin HelloJava inputfile HelloJavaInput.txt outputfile HelloJavaOutput.txt
+
